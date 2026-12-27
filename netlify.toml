@@ -1,0 +1,4 @@
+[build]
+  base = "rawi-web"
+  publish = "public"
+  functions = "netlify/functions"
