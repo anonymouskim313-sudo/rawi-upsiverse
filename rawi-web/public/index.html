@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RAWI &amp; UPSIverse</title><meta name="description" content="Perkembangan RAWI dan UPSIverse: game open-world dan 10 jilid novel."><meta property="og:title" content="RAWI &amp; UPSIverse"><meta property="og:description" content="Ikuti perkembangan game open-world dan 10 jilid novel."><meta name="theme-color" content="#050605"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050605'/%3E%3Cpath d='M16 6l10 10-10 10L6 16z' fill='%23e9b949'/%3E%3C/svg%3E">
+<style>
+:root{--font-anthropic-sans:Inter,system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#050605}[hidden]{display:none!important}
+.dash-select{font-family:inherit}
+.kunci{margin-top:auto;border:1px solid var(--ln);background:var(--pn);color:var(--ink);border-radius:10px;padding:10px;font:500 13px var(--font-anthropic-sans);cursor:pointer}
+.kunci:focus-visible,.pop :focus-visible,.x:focus-visible{outline:2px solid var(--ac,#e9b949);outline-offset:2px}
+.pop{border:1px solid #333833;border-radius:18px;background:#0e100e;color:#f4f5f1;padding:20px;width:min(92vw,380px);font-family:var(--font-anthropic-sans)}
+.pop::backdrop{background:rgba(0,0,0,.7)}.pop h2{font:500 18px var(--font-anthropic-sans);margin:0 0 12px}
+.pop label{display:block;font-size:13px;color:#a5a8a3;margin:10px 0 4px}
+.pop input,.pop select{width:100%;padding:10px;border-radius:9px;border:1px solid #333833;background:#050605;color:#f4f5f1;font:16px var(--font-anthropic-sans)}
+.pop .bt{display:flex;gap:8px;margin-top:16px}.pop .bt button{flex:1;padding:11px;border-radius:9px;border:1px solid #333833;background:none;color:#f4f5f1;font:500 14px var(--font-anthropic-sans);cursor:pointer}.pop .bt .ok{background:#e9b949;color:#171204;border-color:#e9b949}
+.ralat{color:#ffb547;font-size:13px;margin:10px 0 0}
+.x{border:0;background:none;color:var(--mut);font-size:18px;line-height:1;padding:6px;cursor:pointer}
+.tam{margin-top:12px;border:1px dashed var(--dim);background:none;color:var(--ac);border-radius:10px;padding:11px;width:100%;font:500 14px var(--font-anthropic-sans);cursor:pointer}
+body:not(.admin) .x,body:not(.admin) .tam{display:none}
+body:not(.admin) .item select{appearance:none;opacity:1;padding-left:10px;padding-right:10px}
+.rw{--mut:#8f9196;--ink:#f4f5f1;--bg:#050605;--pn:#0e100e;--ln:#212421;--wait:#2b2f2b;color-scheme:dark;background:var(--bg);color:var(--ink);font-family:var(--font-anthropic-sans);container-type:inline-size;min-height:100vh}
+.bo{--ac:#e9b949;--dim:#5e4c1f;--tint:#1c170a}
+.bo.up{--ac:#c3f53b;--dim:#4f6418;--tint:#141b06}
+.bo:not([hidden]){display:grid;grid-template-columns:186px minmax(0,1fr)}
+.rw ul,.rw ol{list-style:none;margin:0;padding:0}
+.rw h2{font:500 14px var(--font-anthropic-sans);margin:0 0 12px;color:var(--ink)}
+.side{border-right:1px solid var(--ln);padding:18px 12px;display:flex;flex-direction:column;gap:18px;background:#080a08}
+.brand{font:600 16px var(--font-anthropic-sans);letter-spacing:.08em;display:flex;align-items:center;gap:9px;padding:0 8px}
+.brand i{width:14px;height:14px;background:var(--ac);transform:rotate(45deg);border-radius:3px;box-shadow:0 0 14px var(--ac)}
+.nv{display:grid;gap:4px}
+.nv button{text-align:left;border:0;border-radius:9px;padding:9px 11px;background:none;color:var(--mut);font:400 14px var(--font-anthropic-sans);cursor:pointer}
+.nv button:hover{color:var(--ink);background:var(--pn)}
+.nv button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.tab[aria-pressed="true"]{background:var(--tint);color:var(--ac);font-weight:500}
+.jumps{border-top:1px solid var(--ln);padding-top:14px}
+.side .now{margin-top:6px;border:1px solid var(--ln);border-radius:14px;padding:12px;background:var(--pn);font-size:13px}
+.side .now small{display:block;color:var(--ac);margin-bottom:8px}.side .now li{padding:5px 0;line-height:1.35}
+.main{padding:16px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;align-content:start}
+.cd{background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:16px;min-width:0}
+.hero{grid-column:span 12;display:grid;grid-template-columns:1fr minmax(0,1fr);gap:8px;align-items:center;overflow:hidden;background:radial-gradient(420px 300px at 78% 50%,var(--tint),var(--pn))}
+.rw h1{font:500 clamp(38px,7cqw,60px)/1.05 var(--font-anthropic-sans);letter-spacing:-.02em;margin:0 0 8px}
+.ar{font:700 32px/1.5 "Traditional Arabic","Amiri",serif;color:var(--ac);direction:rtl;text-align:left}
+.hero p{margin:0 0 16px;color:var(--mut);font-size:14px;max-width:38ch}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ln);border-radius:14px;background:#090b09}
+.mini div{padding:11px 12px}.mini div+div{border-left:1px solid var(--ln)}
+.mini small{display:block;color:var(--mut);font-size:12px}.mini b{font:500 28px var(--font-anthropic-sans);font-variant-numeric:tabular-nums}
+.mini .s b{color:var(--ac)}
+.arch{display:block;width:100%;max-height:290px}.ac path{fill:none;stroke:var(--dim);stroke-width:1.5}
+.ln{fill:none;stroke:var(--ac);stroke-width:1.2;stroke-dasharray:3 4;opacity:.75}.no{fill:#ffe3a0}.ha{fill:var(--ac);opacity:.22}
+.ringc{grid-column:span 3}.barc{grid-column:span 5}.trc{grid-column:span 4}
+.ring{width:132px;height:132px;margin:8px auto;border-radius:50%;background:conic-gradient(var(--ac) 0 var(--a,0%),var(--dim) var(--a,0%) var(--b,0%),var(--wait) 0);display:grid;place-items:center}
+.ring div{width:104px;height:104px;border-radius:50%;background:var(--pn);display:grid;place-content:center;text-align:center}
+.ring b{font:500 28px var(--font-anthropic-sans)}.ring small{color:var(--mut);font-size:12px}
+.bars{display:flex;gap:10px;height:150px}
+.bar{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--mut)}
+.bar b{color:var(--ink);font-weight:500}.col{flex:1;width:100%;max-width:34px;display:flex;flex-direction:column;gap:3px}
+.col i{flex:1;border-radius:5px;background:var(--wait)}.col .jalan,.k2,.seg .jalan{background:var(--dim)!important}.col .siap,.k1,.seg .siap{background:var(--ac)!important}
+.key{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0;font-size:12px;color:var(--mut)}.key i{width:9px;height:9px;border-radius:3px;margin-left:6px}.k3{background:var(--wait)}
+.trow{margin-bottom:14px;font-size:13px}.trow div:first-child{display:flex;justify-content:space-between;margin-bottom:6px}.trow span{color:var(--mut)}
+.seg{display:flex;gap:3px;height:9px}.seg i{flex:1;border-radius:3px;background:var(--wait)}
+.wide{grid-column:span 12}
+.road{display:grid}.r6{grid-template-columns:repeat(6,1fr)}.r4{grid-template-columns:repeat(4,1fr)}
+.st{position:relative;text-align:center;min-width:0}
+.st:before{content:"";position:absolute;top:21px;left:-50%;width:100%;border-top:2px solid var(--wait)}
+.st.on:before,.st.done:before{border-color:var(--dim)}.st:first-child:before{display:none}
+.dot{position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;margin:0 auto 6px;border-radius:13px;background:#131613;border:2px solid var(--wait);font-size:18px}
+.st.on .dot{border-color:var(--ac);background:var(--tint);box-shadow:0 0 20px var(--dim)}.st.done .dot{background:var(--ac);border-color:var(--ac)}
+.nm{display:block;font-size:12px;line-height:1.3;padding:0 2px}.ct{display:block;font-size:11px;color:var(--mut)}
+.phs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ph{border:1px solid var(--ln);border-top:3px solid var(--wait);border-radius:14px;padding:12px 14px;background:#0a0c0a}
+.ph.on{border-top-color:var(--ac)}.ph.done{border-color:var(--ac)}
+.rw h3{margin:0 0 6px;font:500 15px var(--font-anthropic-sans)}.rw h3 small{display:block;color:var(--ac);font-size:11px;letter-spacing:.1em;margin-bottom:2px}
+.lore{margin:0 0 8px;color:var(--mut);font-size:13px}
+.item{display:flex;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--ln)}
+.nama{flex:1;min-width:0;font-size:14px}.tag{font-size:11px;color:var(--mut)}
+.item select{width:auto;border-radius:99px;border:1px solid var(--wait);background-color:#0e100e;color:var(--mut);padding-top:3px;padding-bottom:3px;font-size:12px}
+.item[data-s="siap"] select{color:var(--ac);border-color:var(--ac)}.item[data-s="jalan"] select{color:var(--ink);border-color:var(--dim);background-color:var(--tint)}
+.siri{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.siri li{border:1px solid var(--ln);border-radius:12px;padding:10px;background:#0a0c0a}.siri li.now{border-color:var(--ac);background:var(--tint)}
+.siri b{display:block;color:var(--ac);font:500 18px var(--font-anthropic-sans)}.siri span{display:block;font-size:14px}.siri small{color:var(--mut)}
+.unsaved{color:#ffb547;margin:0;padding:10px 16px}.hero .cap{margin:0;font-size:12px;max-width:none;text-align:center}
+.iso{display:block;width:100%;height:auto}
+.gr{fill:#0d120b;stroke:#2b3524}.gl{stroke:#1a2115;fill:none}.pt{fill:none;stroke:#4f6418;stroke-width:9;stroke-linejoin:round}
+.bd .l{fill:#1b1f1a}.bd .r{fill:#131612}.bd .t{fill:#2a3028}.bd .w{fill:#3a4236}.bd path{stroke:#050605;stroke-width:.6}.bd .ant{stroke:#5a6355;stroke-width:3}
+.bd.on .l{fill:#4f6418}.bd.on .r{fill:#384810}.bd.on .t{fill:#7b9a28}.bd.on .w{fill:#efffbb}
+.bd.done .l{fill:#8fb52a}.bd.done .r{fill:#6d8b1e}.bd.done .t{fill:#c3f53b}.bd.done .w{fill:#f7ffe0}
+.pl circle{fill:#e6ff9a}.pl .hl{fill:rgba(195,245,59,.28)}
+@media (prefers-reduced-motion:reduce){.pl{display:none}}
+@container (max-width:700px){.bo:not([hidden]){grid-template-columns:minmax(0,1fr)}
+.side{border-right:0;border-bottom:1px solid var(--ln);padding:12px;gap:10px}.jumps,.side .now{display:none}.kunci{position:absolute;right:12px;top:8px;padding:6px 10px}.side{position:relative}.nv{grid-template-columns:1fr 1fr}.nv button{text-align:center;border:1px solid var(--ln)}
+.r6{grid-template-columns:repeat(3,1fr);row-gap:14px}.r6 .st:nth-child(4):before{display:none}.main{padding:12px}.hero{grid-template-columns:minmax(0,1fr)}.ringc,.barc,.trc{grid-column:span 12}.phs{grid-template-columns:minmax(0,1fr)}.siri{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.side{display:none!important}.bo:not([hidden]){grid-template-columns:minmax(0,1fr)}#upsiverse{break-before:page}}
+</style></head><body>
+<div class="rw">
+<p class="unsaved" role="alert" hidden>Tidak dapat disimpan. Cuba lagi.</p>
+<section class="bo" id="rawi"><nav class="side" aria-label="Menu RAWI"><div class="brand"><i></i>RAWI</div><div class="nv"><button class="tab" data-go="rawi" aria-pressed="true">RAWI</button><button class="tab" data-go="upsiverse" aria-pressed="false">UPSIverse</button></div><div class="nv jumps"><button class="jump" data-to="tugas-atas">Ringkasan</button><button class="jump" data-to="tugas-timeline">Timeline</button><button class="jump" data-to="tugas-tugasan">Tugasan</button><button class="jump" data-to="siri">10 jilid</button></div><div class="now"><small>Fokus sekarang</small><ul data-draw="tugasnow" data-source="tugas"></ul></div><button class="kunci" type="button">Mod admin</button></nav><div class="main">
+<div class="cd hero" id="tugas-atas"><div><div class="ar" lang="ar">الرَّاوِي</div><h1 id="tajuk">RAWI</h1><p>The Legacy of Ten Recitations. Game open-world dan 10 jilid novel.</p><div class="mini" id="tugas-ringkasan" data-embeddable><div class="s"><small>Siap</small><b data-draw="tugasSiap" data-source="tugasSiap">—</b></div><div class="j"><small>Sedang jalan</small><b data-draw="tugasJalan" data-source="tugasJalan">—</b></div><div class=""><small>Belum mula</small><b data-draw="tugasBelum" data-source="tugasBelum">—</b></div></div></div><svg class="arch" viewBox="0 0 300 300" role="img" aria-label="Ilustrasi gerbang dengan rantaian sepuluh cahaya, melambangkan sanad sepuluh imam"><defs><radialGradient id="gl" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#e9b949" stop-opacity=".38"/><stop offset="1" stop-color="#e9b949" stop-opacity="0"/></radialGradient></defs><rect width="300" height="300" fill="url(#gl)"/><g class="ac"><path d="M22 300V138Q22 39 150 -1Q278 39 278 138V300"/><path d="M38 300V142Q38 57 150 17Q262 57 262 142V300"/><path d="M58 300V147Q58 80 150 40Q242 80 242 147V300"/></g><path class="ln" d="M150 62L104 96L192 112L128 140L86 176L206 170L156 192L108 226L196 232L150 268"/><circle class="ha" cx="150" cy="62" r="13"/><circle class="no" cx="150" cy="62" r="6"/><circle class="ha" cx="104" cy="96" r="8"/><circle class="no" cx="104" cy="96" r="3.6"/><circle class="ha" cx="192" cy="112" r="8"/><circle class="no" cx="192" cy="112" r="3.6"/><circle class="ha" cx="128" cy="140" r="8"/><circle class="no" cx="128" cy="140" r="3.6"/><circle class="ha" cx="86" cy="176" r="8"/><circle class="no" cx="86" cy="176" r="3.6"/><circle class="ha" cx="206" cy="170" r="8"/><circle class="no" cx="206" cy="170" r="3.6"/><circle class="ha" cx="156" cy="192" r="8"/><circle class="no" cx="156" cy="192" r="3.6"/><circle class="ha" cx="108" cy="226" r="8"/><circle class="no" cx="108" cy="226" r="3.6"/><circle class="ha" cx="196" cy="232" r="8"/><circle class="no" cx="196" cy="232" r="3.6"/><circle class="ha" cx="150" cy="268" r="8"/><circle class="no" cx="150" cy="268" r="3.6"/></svg></div>
+<div class="cd ringc"><h2>Kemajuan</h2><div class="ring" data-draw="tugasring" data-source="tugas"></div></div>
+<div class="cd barc"><h2>Siap mengikut fasa</h2><div class="bars" data-draw="tugasbar" data-source="tugas" role="img" aria-label="Carta bar tugasan siap dan sedang jalan bagi setiap peringkat"></div><p class="key"><i class="k1"></i>Siap<i class="k2"></i>Sedang<i class="k3"></i>Belum</p></div>
+<div class="cd trc"><h2>Pecahan kerja</h2><div data-draw="tugastrack" data-source="tugas"></div></div>
+<div class="cd wide" id="tugas-timeline" data-embeddable><h2>Timeline perjalanan</h2><ol class="road r6"><li class="st" data-b="tugas" data-n="1"><span class="dot">📜</span><span class="nm">Penyelidikan</span><span class="ct" data-draw="tugasc1" data-source="tugas">—</span></li><li class="st" data-b="tugas" data-n="2"><span class="dot">🎮</span><span class="nm">Dunia & game</span><span class="ct" data-draw="tugasc2" data-source="tugas">—</span></li><li class="st" data-b="tugas" data-n="3"><span class="dot">🗺️</span><span class="nm">Rangka siri</span><span class="ct" data-draw="tugasc3" data-source="tugas">—</span></li><li class="st" data-b="tugas" data-n="4"><span class="dot">✒️</span><span class="nm">Jilid 1</span><span class="ct" data-draw="tugasc4" data-source="tugas">—</span></li><li class="st" data-b="tugas" data-n="5"><span class="dot">🔗</span><span class="nm">Game + novel</span><span class="ct" data-draw="tugasc5" data-source="tugas">—</span></li><li class="st" data-b="tugas" data-n="6"><span class="dot">🔍</span><span class="nm">Semakan</span><span class="ct" data-draw="tugasc6" data-source="tugas">—</span></li></ol></div>
+<div class="cd wide" id="tugas-tugasan"><h2>Tugasan mengikut fasa</h2><ol class="phs"><li class="ph" data-b="tugas" data-n="1" id="tugas-fasa1"><h3><small>FASA 1</small>Penyelidikan</h3><ul class="list" data-draw="tugasf1" data-source="tugas"></ul></li><li class="ph" data-b="tugas" data-n="2" id="tugas-fasa2"><h3><small>FASA 2</small>Dunia & game</h3><ul class="list" data-draw="tugasf2" data-source="tugas"></ul></li><li class="ph" data-b="tugas" data-n="3" id="tugas-fasa3"><h3><small>FASA 3</small>Rangka siri</h3><ul class="list" data-draw="tugasf3" data-source="tugas"></ul></li><li class="ph" data-b="tugas" data-n="4" id="tugas-fasa4"><h3><small>FASA 4</small>Jilid 1</h3><ul class="list" data-draw="tugasf4" data-source="tugas"></ul></li><li class="ph" data-b="tugas" data-n="5" id="tugas-fasa5"><h3><small>FASA 5</small>Game + novel</h3><ul class="list" data-draw="tugasf5" data-source="tugas"></ul></li><li class="ph" data-b="tugas" data-n="6" id="tugas-fasa6"><h3><small>FASA 6</small>Semakan</h3><ul class="list" data-draw="tugasf6" data-source="tugas"></ul></li></ol><button class="tam" type="button" data-b="tugas">+ Tambah tugasan</button></div>
+<div class="cd wide"><h2>10 jilid, satu sanad</h2><ol class="siri" id="siri"><li class="now"><b>1</b><span>Madinah</span><small>Nafi' · Abu Ja'far</small></li><li class=""><b>2</b><span>Makkah</span><small>Ibn Kathir</small></li><li class=""><b>3</b><span>Basrah</span><small>Abu 'Amr</small></li><li class=""><b>4</b><span>Dimasyq</span><small>Ibn 'Amir</small></li><li class=""><b>5</b><span>Kufah I</span><small>'Asim</small></li><li class=""><b>6</b><span>Kufah II</span><small>Hamzah</small></li><li class=""><b>7</b><span>Kufah III</span><small>al-Kisa'i</small></li><li class=""><b>8</b><span>Basrah</span><small>Ya'qub</small></li><li class=""><b>9</b><span>Baghdad</span><small>Khalaf</small></li><li class=""><b>10</b><span>Al-Isnad</span><small>Sepuluh imam</small></li></ol></div>
+</div></section>
+<section class="bo up" id="upsiverse" hidden><nav class="side" aria-label="Menu UPSIverse"><div class="brand"><i></i>UPSIverse</div><div class="nv"><button class="tab" data-go="rawi" aria-pressed="false">RAWI</button><button class="tab" data-go="upsiverse" aria-pressed="true">UPSIverse</button></div><div class="nv jumps"><button class="jump" data-to="upsi-atas">Ringkasan</button><button class="jump" data-to="upsi-timeline">Timeline</button><button class="jump" data-to="upsi-tugasan">Tugasan</button></div><div class="now"><small>Fokus sekarang</small><ul data-draw="upsinow" data-source="upsi"></ul></div><button class="kunci" type="button">Mod admin</button></nav><div class="main">
+<div class="cd hero" id="upsi-atas"><div><h1 id="tajuk-upsi">UPSIverse</h1><p>Dunia open-world yang sedang dibina: ronda kampus, masuk bangunan, teroka galeri.</p><div class="mini" id="upsi-ringkasan" data-embeddable><div class="s"><small>Siap</small><b data-draw="upsiSiap" data-source="upsiSiap">—</b></div><div class="j"><small>Sedang jalan</small><b data-draw="upsiJalan" data-source="upsiJalan">—</b></div><div class=""><small>Belum mula</small><b data-draw="upsiBelum" data-source="upsiBelum">—</b></div></div></div><div><svg class="iso" viewBox="0 0 760 345" role="img" aria-label="Ilustrasi peta kampus 3D rekaan dengan laluan rondaan, bangunan, galeri dan menara siaran">
+<path class="gr" d="M380 40L668 184L380 328L92 184Z"/><g class="gl"><path d="M380 40l-288 144M380 40l288 144"/><path d="M416 58l-288 144M344 58l288 144"/><path d="M452 76l-288 144M308 76l288 144"/><path d="M488 94l-288 144M272 94l288 144"/><path d="M524 112l-288 144M236 112l288 144"/><path d="M560 130l-288 144M200 130l288 144"/><path d="M596 148l-288 144M164 148l288 144"/><path d="M632 166l-288 144M128 166l288 144"/><path d="M668 184l-288 144M92 184l288 144"/></g>
+<path class="pt" id="lalu" d="M236 184L380 256L524 184L380 112Z"/>
+<g class="bd" data-b="upsi" data-n="2"><path class="l" d="M336 84.0L380 106V72L336 50.0Z"/><path class="r" d="M424 84.0L380 106V72L424 50.0Z"/><path class="t" d="M380 72L424 50.0L380 28.0L336 50.0Z"/><path class="w" d="M362.0 83.0l7 3.5v-8l-7 -3.5z"/><path class="w" d="M391.0 86.5l7 -3.5v-8l-7 3.5z"/><path class="w" d="M346.6 75.3l7 3.5v-8l-7 -3.5z"/><path class="w" d="M406.4 78.8l7 -3.5v-8l-7 3.5z"/></g><g class="bd" data-b="upsi" data-n="2"><path class="l" d="M198 131.0L236 150V92L198 73.0Z"/><path class="r" d="M274 131.0L236 150V92L274 73.0Z"/><path class="t" d="M236 92L274 73.0L236 54.0L198 73.0Z"/><path class="w" d="M219.5 127.75l7 3.5v-8l-7 -3.5z"/><path class="w" d="M245.5 131.25l7 -3.5v-8l-7 3.5z"/><path class="w" d="M206.2 121.1l7 3.5v-8l-7 -3.5z"/><path class="w" d="M258.8 124.6l7 -3.5v-8l-7 3.5z"/><path class="w" d="M219.5 109.75l7 3.5v-8l-7 -3.5z"/><path class="w" d="M245.5 113.25l7 -3.5v-8l-7 3.5z"/><path class="w" d="M206.2 103.1l7 3.5v-8l-7 -3.5z"/><path class="w" d="M258.8 106.6l7 -3.5v-8l-7 3.5z"/><path class="w" d="M219.5 91.75l7 3.5v-8l-7 -3.5z"/><path class="w" d="M245.5 95.25l7 -3.5v-8l-7 3.5z"/><path class="w" d="M206.2 85.1l7 3.5v-8l-7 -3.5z"/><path class="w" d="M258.8 88.6l7 -3.5v-8l-7 3.5z"/></g><g class="bd" data-b="upsi" data-n="3"><path class="l" d="M496 128.0L540 150V106L496 84.0Z"/><path class="r" d="M584 128.0L540 150V106L584 84.0Z"/><path class="t" d="M540 106L584 84.0L540 62.0L496 84.0Z"/><path class="w" d="M522.0 127.0l7 3.5v-8l-7 -3.5z"/><path class="w" d="M551.0 130.5l7 -3.5v-8l-7 3.5z"/><path class="w" d="M506.6 119.3l7 3.5v-8l-7 -3.5z"/><path class="w" d="M566.4 122.8l7 -3.5v-8l-7 3.5z"/><path class="w" d="M522.0 109.0l7 3.5v-8l-7 -3.5z"/><path class="w" d="M551.0 112.5l7 -3.5v-8l-7 3.5z"/><path class="w" d="M506.6 101.3l7 3.5v-8l-7 -3.5z"/><path class="w" d="M566.4 104.8l7 -3.5v-8l-7 3.5z"/></g><g class="bd" data-b="upsi" data-n="4"><path class="l" d="M346 197.0L380 214V140L346 123.0Z"/><path class="r" d="M414 197.0L380 214V140L414 123.0Z"/><path class="t" d="M380 140L414 123.0L380 106.0L346 123.0Z"/><path class="w" d="M364.5 192.25l7 3.5v-8l-7 -3.5z"/><path class="w" d="M388.5 195.75l7 -3.5v-8l-7 3.5z"/><path class="w" d="M352.6 186.3l7 3.5v-8l-7 -3.5z"/><path class="w" d="M400.4 189.8l7 -3.5v-8l-7 3.5z"/><path class="w" d="M364.5 174.25l7 3.5v-8l-7 -3.5z"/><path class="w" d="M388.5 177.75l7 -3.5v-8l-7 3.5z"/><path class="w" d="M352.6 168.3l7 3.5v-8l-7 -3.5z"/><path class="w" d="M400.4 171.8l7 -3.5v-8l-7 3.5z"/><path class="w" d="M364.5 156.25l7 3.5v-8l-7 -3.5z"/><path class="w" d="M388.5 159.75l7 -3.5v-8l-7 3.5z"/><path class="w" d="M352.6 150.3l7 3.5v-8l-7 -3.5z"/><path class="w" d="M400.4 153.8l7 -3.5v-8l-7 3.5z"/><path class="w" d="M364.5 138.25l7 3.5v-8l-7 -3.5z"/><path class="w" d="M388.5 141.75l7 -3.5v-8l-7 3.5z"/><path class="w" d="M352.6 132.3l7 3.5v-8l-7 -3.5z"/><path class="w" d="M400.4 135.8l7 -3.5v-8l-7 3.5z"/></g><g class="bd" data-b="upsi" data-n="2"><path class="l" d="M226 244.0L262 262V232L226 214.0Z"/><path class="r" d="M298 244.0L262 262V232L298 214.0Z"/><path class="t" d="M262 232L298 214.0L262 196.0L226 214.0Z"/><path class="w" d="M246.0 240.0l7 3.5v-8l-7 -3.5z"/><path class="w" d="M271.0 243.5l7 -3.5v-8l-7 3.5z"/><path class="w" d="M233.4 233.7l7 3.5v-8l-7 -3.5z"/><path class="w" d="M283.6 237.2l7 -3.5v-8l-7 3.5z"/></g><g class="bd" data-b="upsi" data-n="3"><path class="l" d="M460 238.0L500 258V222L460 202.0Z"/><path class="r" d="M540 238.0L500 258V222L540 202.0Z"/><path class="t" d="M500 222L540 202.0L500 182.0L460 202.0Z"/><path class="w" d="M483.0 235.5l7 3.5v-8l-7 -3.5z"/><path class="w" d="M510.0 239.0l7 -3.5v-8l-7 3.5z"/><path class="w" d="M469.0 228.5l7 3.5v-8l-7 -3.5z"/><path class="w" d="M524.0 232.0l7 -3.5v-8l-7 3.5z"/><path class="w" d="M483.0 217.5l7 3.5v-8l-7 -3.5z"/><path class="w" d="M510.0 221.0l7 -3.5v-8l-7 3.5z"/><path class="w" d="M469.0 210.5l7 3.5v-8l-7 -3.5z"/><path class="w" d="M524.0 214.0l7 -3.5v-8l-7 3.5z"/></g>
+<g class="bd" data-b="upsi" data-n="4"><path class="ant" d="M380 123V84"/><circle class="w" cx="380" cy="82" r="4"/></g>
+<g class="pl"><circle r="12" class="hl"/><circle r="5"/><animateMotion dur="16s" repeatCount="indefinite" path="M236 184L380 256L524 184L380 112Z"/></g></svg><p class="cap">Ilustrasi, bukan susun atur sebenar. Bangunan menyala apabila babnya bermula.</p></div></div>
+<div class="cd ringc"><h2>Kemajuan</h2><div class="ring" data-draw="upsiring" data-source="upsi"></div></div>
+<div class="cd barc"><h2>Siap mengikut bab</h2><div class="bars" data-draw="upsibar" data-source="upsi" role="img" aria-label="Carta bar tugasan siap dan sedang jalan bagi setiap peringkat"></div><p class="key"><i class="k1"></i>Siap<i class="k2"></i>Sedang<i class="k3"></i>Belum</p></div>
+<div class="cd trc"><h2>Pecahan kerja</h2><div data-draw="upsitrack" data-source="upsi"></div></div>
+<div class="cd wide" id="upsi-timeline" data-embeddable><h2>Jalan cerita pembangunan</h2><ol class="road r4"><li class="st" data-b="upsi" data-n="1"><span class="dot">🧭</span><span class="nm">Peta dihidupkan</span><span class="ct" data-draw="upsic1" data-source="upsi">—</span></li><li class="st" data-b="upsi" data-n="2"><span class="dot">🚪</span><span class="nm">Pintu dibuka</span><span class="ct" data-draw="upsic2" data-source="upsi">—</span></li><li class="st" data-b="upsi" data-n="3"><span class="dot">🖼️</span><span class="nm">Galeri bersuara</span><span class="ct" data-draw="upsic3" data-source="upsi">—</span></li><li class="st" data-b="upsi" data-n="4"><span class="dot">📡</span><span class="nm">Lebih dekat dengan UPSILive</span><span class="ct" data-draw="upsic4" data-source="upsi">—</span></li></ol></div>
+<div class="cd wide" id="upsi-tugasan"><h2>Bab demi bab</h2><ol class="phs"><li class="ph" data-b="upsi" data-n="1" id="upsi-bab1"><h3><small>BAB 1</small>Peta dihidupkan</h3><p class="lore">Kampus 3D mula terbentuk dan pemain boleh meronda.</p><ul class="list" data-draw="upsif1" data-source="upsi"></ul></li><li class="ph" data-b="upsi" data-n="2" id="upsi-bab2"><h3><small>BAB 2</small>Pintu dibuka</h3><p class="lore">Bangunan bukan lagi latar. Pemain boleh melangkah masuk.</p><ul class="list" data-draw="upsif2" data-source="upsi"></ul></li><li class="ph" data-b="upsi" data-n="3" id="upsi-bab3"><h3><small>BAB 3</small>Galeri bersuara</h3><p class="lore">Galeri rasmi jadi ruang untuk diterokai dari dalam game.</p><ul class="list" data-draw="upsif3" data-source="upsi"></ul></li><li class="ph" data-b="upsi" data-n="4" id="upsi-bab4"><h3><small>BAB 4</small>Lebih dekat dengan UPSILive</h3><p class="lore">Pengalaman dalam game dibawa lebih rapat kepada UPSILive.</p><ul class="list" data-draw="upsif4" data-source="upsi"></ul></li></ol><button class="tam" type="button" data-b="upsi">+ Tambah tugasan</button></div>
+</div></section>
+</div>
+<dialog class="pop" id="kd"><form><h2>Mod admin</h2><label for="kd-k">Kunci admin</label><input id="kd-k" type="password" autocomplete="current-password" required><p class="ralat" id="kd-r" role="alert"></p><div class="bt"><button type="button" data-tutup>Batal</button><button class="ok">Masuk</button></div></form></dialog>
+<dialog class="pop" id="td"><form><h2>Tambah tugasan</h2><label for="td-k">Tugasan</label><input id="td-k" maxlength="140" required><label for="td-f">Peringkat</label><select id="td-f"></select><label for="td-t">Kategori</label><select id="td-t"><option>Game</option><option>Novel</option><option>Bersama</option><option>Cadangan</option></select><p class="ralat" id="td-r" role="alert"></p><div class="bt"><button type="button" data-tutup>Batal</button><button class="ok">Tambah</button></div></form></dialog>
+<dialog class="pop" id="pd"><h2>Padam tugasan ini?</h2><p id="pd-nama"></p><div class="bt"><button type="button" data-tutup>Batal</button><button class="ok" id="pd-ok" type="button">Padam</button></div></dialog>
+<script>
+const S={},C={},Q=[],W=[];let state='loading',lagi=null;
+const dash={data:i=>C[i]?{status:state,data:state==='ok'?C[i].fn(S[C[i].inputs[0]]):null}:{status:state,data:S[i]||[]},calc:(i,o)=>{C[i]=o;},draw:(n,f)=>Q.push([n,f]),onData:f=>W.push(f),setLink:id=>history.replaceState(null,'','#'+id)};
+function lukis(){W.forEach(f=>f());Q.forEach(([n,f])=>document.querySelectorAll('[data-draw="'+n+'"]').forEach(f));}
+async function muat(){try{const r=await fetch('/api/tugasan',{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();S.tugas=d.tugas;S.upsi=d.upsi;state='ok';ralat('');lukis();}catch{ralat(state==='ok'?'Sambungan terputus. Paparan mungkin tidak terkini.':'Data tidak dapat dimuatkan. Muat semula halaman.');}}
+function ralat(t){document.querySelectorAll('.unsaved').forEach(p=>{p.textContent=t;p.hidden=!t;});}
+let kunci='';try{kunci=sessionStorage.getItem('rawi-kunci')||'';}catch{}
+const admin=()=>document.body.classList.toggle('admin',!!kunci);
+function setKunci(k){kunci=k;try{k?sessionStorage.setItem('rawi-kunci',k):sessionStorage.removeItem('rawi-kunci');}catch{}admin();document.querySelectorAll('.kunci').forEach(b=>{b.textContent=k?'Keluar admin':'Mod admin';});if(state==='ok')lukis();}
+async function hantar(o,k=kunci){const r=await fetch('/api/simpan',{method:'POST',headers:{'content-type':'application/json','x-kunci':k},body:JSON.stringify(o)});if(!r.ok){let m='Tidak dapat disimpan. Cuba lagi.';try{m=(await r.json()).ralat||m;}catch{}if(r.status===429)m='Terlalu banyak cubaan. Tunggu seminit.';if(r.status===401&&k===kunci)setKunci('');throw new Error(m);}return r.json();}
+async function buat(o){try{await hantar(o);await muat();}catch(e){lukis();ralat(e.message);}}
+
+const LABEL={belum:'Belum',jalan:'Sedang',siap:'Siap'};
+const N={tugas:6,upsi:4};
+dash.calc('tugasSiap',{inputs:['tugas'],title:'RAWI: siap',description:'Bilangan tugasan siap',fn:(tugas)=>tugas.filter(r=>r.status==='siap').length});
+dash.calc('tugasJalan',{inputs:['tugas'],title:'RAWI: sedang jalan',description:'Bilangan tugasan sedang jalan',fn:(tugas)=>tugas.filter(r=>r.status==='jalan').length});
+dash.calc('tugasBelum',{inputs:['tugas'],title:'RAWI: belum mula',description:'Bilangan tugasan belum mula',fn:(tugas)=>tugas.filter(r=>r.status==='belum').length});
+dash.calc('upsiSiap',{inputs:['upsi'],title:'UPSIverse: siap',description:'Bilangan tugasan siap',fn:(upsi)=>upsi.filter(r=>r.status==='siap').length});
+dash.calc('upsiJalan',{inputs:['upsi'],title:'UPSIverse: sedang jalan',description:'Bilangan tugasan sedang jalan',fn:(upsi)=>upsi.filter(r=>r.status==='jalan').length});
+dash.calc('upsiBelum',{inputs:['upsi'],title:'UPSIverse: belum mula',description:'Bilangan tugasan belum mula',fn:(upsi)=>upsi.filter(r=>r.status==='belum').length});
+const rows=b=>{const g=dash.data(b);return g.status==='ok'?g.data:[];};
+const part=(b,n)=>rows(b).filter(r=>Number(r.fasa)===n);
+function save(b,r,status){return buat({aksi:'status',papan:b,id:r.id,status});}
+['tugas','upsi'].forEach(b=>{
+  ['Siap','Jalan','Belum'].forEach(k=>dash.draw(b+k,el=>{const g=dash.data(b+k);el.textContent=g.status==='ok'?g.data:'—';}));
+  dash.draw(b+'ring',el=>{const a=rows(b),t=a.length,s=a.filter(r=>r.status==='siap').length,j=a.filter(r=>r.status==='jalan').length;
+    el.style.setProperty('--a',(t?100*s/t:0)+'%');el.style.setProperty('--b',(t?100*(s+j)/t:0)+'%');
+    const d=document.createElement('div'),x=document.createElement('b'),m=document.createElement('small');x.textContent=t?s+'/'+t:'—';m.textContent='tugasan siap';d.append(x,m);el.replaceChildren(d);});
+  const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+  const ord=a=>['siap','jalan','belum'].flatMap(s=>a.filter(r=>r.status===s).map(()=>s));
+  dash.draw(b+'bar',el=>{el.replaceChildren();if(!rows(b).length)return;for(let n=1;n<=N[b];n++){const o=ord(part(b,n)),w=E('div','bar'),c=E('div','col');
+    [...o].reverse().forEach(s=>c.append(E('i',s)));w.append(E('b','',o.filter(s=>s==='siap').length+'/'+o.length),c,E('span','',(b==='tugas'?'F':'B')+n));el.append(w);}});
+  dash.draw(b+'track',el=>{el.replaceChildren();[...new Set(rows(b).map(r=>r.track))].sort().forEach(t=>{const o=ord(rows(b).filter(r=>r.track===t)),w=E('div','trow'),h=E('div'),s=E('div','seg');
+    h.append(E('b','',t),E('span','',o.filter(x=>x==='siap').length+'/'+o.length+' siap'));o.forEach(x=>s.append(E('i',x)));w.append(h,s);el.append(w);});});
+  dash.draw(b+'now',el=>{el.replaceChildren(...rows(b).filter(r=>r.status==='jalan').slice(0,4).map(r=>E('li','',r.kerja)));});
+  for(let n=1;n<=N[b];n++){
+    dash.draw(b+'c'+n,el=>{const a=part(b,n);el.textContent=a.length?a.filter(r=>r.status==='siap').length+'/'+a.length+' siap':'—';});
+    dash.draw(b+'f'+n,el=>{el.replaceChildren();part(b,n).sort((x,y)=>String(x.id).localeCompare(String(y.id))).forEach(r=>{
+      const li=document.createElement('li');li.className='item';li.dataset.s=r.status;
+      const name=document.createElement('span');name.className='nama';name.textContent=r.kerja;
+      const tag=document.createElement('div');tag.className='tag';tag.textContent=r.track;name.append(tag);
+      const sel=document.createElement('select');sel.className='dash-select';sel.setAttribute('aria-label','Status: '+r.kerja);
+      Object.entries(LABEL).forEach(([v,t])=>sel.add(new Option(t,v)));sel.value=r.status;sel.onchange=()=>save(b,r,sel.value);
+      sel.disabled=!kunci;const x=document.createElement('button');x.type='button';x.className='x';x.textContent='×';x.setAttribute('aria-label','Padam: '+r.kerja);x.onclick=()=>{document.querySelector('#pd-nama').textContent=r.kerja;lagi={aksi:'padam',papan:b,id:r.id};document.querySelector('#pd').showModal();};li.append(name,sel,x);el.append(li);});});}
+});
+dash.onData(()=>{const all={tugas:rows('tugas'),upsi:rows('upsi')};document.querySelectorAll('.rw [data-n]').forEach(e=>{const a=all[e.dataset.b].filter(r=>Number(r.fasa)===Number(e.dataset.n));
+  const done=a.length>0&&a.every(r=>r.status==='siap');e.classList.toggle('done',done);e.classList.toggle('on',!done&&a.some(r=>r.status!=='belum'));});});
+let open='rawi';
+function show(id){open=id;document.querySelectorAll('.bo').forEach(s=>{s.hidden=s.id!==id;});document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.go===id)));}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{show(t.dataset.go);dash.setLink(t.dataset.go);}));
+document.querySelectorAll('.jump').forEach(t=>t.addEventListener('click',()=>document.querySelectorAll('#'+t.dataset.to).forEach(e=>e.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}))));
+if(location.hash==='#upsiverse')show('upsiverse');
+window.addEventListener('beforeprint',()=>document.querySelectorAll('.bo').forEach(s=>{s.hidden=false;}));
+window.addEventListener('afterprint',()=>show(open));
+
+const $=s=>document.querySelector(s);
+document.querySelectorAll('.kunci').forEach(b=>b.onclick=()=>{if(kunci)setKunci('');else{$('#kd-r').textContent='';$('#kd').showModal();}});
+document.querySelectorAll('[data-tutup]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('#kd form').onsubmit=async e=>{e.preventDefault();const k=$('#kd-k').value;try{await hantar({aksi:'semak'},k);setKunci(k);$('#kd-k').value='';$('#kd').close();}catch(x){$('#kd-r').textContent=x.message;}};
+document.querySelectorAll('.tam').forEach(b=>b.onclick=()=>{const p=b.dataset.b,s=$('#td-f');s.replaceChildren(...[...document.querySelectorAll('.ph[data-b="'+p+'"] h3')].map((h,i)=>new Option((i+1)+'. '+h.lastChild.textContent,i+1)));$('#td').dataset.b=p;$('#td-r').textContent='';$('#td').showModal();});
+$('#td form').onsubmit=async e=>{e.preventDefault();try{await hantar({aksi:'tambah',papan:$('#td').dataset.b,fasa:Number($('#td-f').value),kerja:$('#td-k').value,track:$('#td-t').value});$('#td-k').value='';$('#td').close();muat();}catch(x){$('#td-r').textContent=x.message;}};
+$('#pd-ok').onclick=()=>{$('#pd').close();if(lagi)buat(lagi);lagi=null;};
+setKunci(kunci);muat();
+setInterval(()=>{if(!document.hidden&&!document.activeElement?.closest?.('select,dialog'))muat();},20000);
+</script></body></html>
